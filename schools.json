@@ -1,0 +1,5 @@
+{
+    "schools": [
+        {"id": 1, "name": "서울개원초등학교", "type": "elementary"}
+    ]
+}

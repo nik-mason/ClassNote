@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLNO | Class Note</title>
+    
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark-mode"> <div id="splash-screen">
+        <img src="../logo/logo.png" alt="CLNO Logo" id="app-logo">
+    </div>
+
+    <div id="app-container" class="hidden">
+        
+        <div id="school-selection-screen" class="screen animated-screen">
+            <h2>학교 선택</h2>
+            <input type="text" id="search-input" placeholder="학교 이름을 검색하세요">
+            <ul id="school-list">
+                </ul>
+        </div>
+        
+        <div id="grade-selection-screen" class="screen animated-screen hidden">
+            <h2>학급 인증</h2>
+            
+            <p id="selected-school-display" class="guide-text" style="font-size: 1.1rem; color: var(--primary-color-light); margin-bottom: 30px;">
+                학교명: 서울개원초등학교
+            </p>
+
+            <div class="selection-box">
+                <label for="grade-select">학년 선택</label>
+                <select id="grade-select" class="clno-select">
+                    <option value="">학년 선택</option>
+                    <option value="1">1학년</option>
+                    <option value="2">2학년</option>
+                    <option value="3">3학년</option>
+                    <option value="4">4학년</option>
+                    <option value="5">5학년</option>
+                    <option value="6">6학년</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="class-input">반 입력</label>
+                <input type="number" id="class-input" class="clno-input" placeholder="반 번호를 입력하세요 (예: 3)">
+            </div>
+
+            <div class="input-group">
+                <label for="password-input">학급 비밀번호</label>
+                <input type="password" id="password-input" class="clno-input" placeholder="비밀번호 4자리를 입력하세요 (예: 0103)">
+                <p class="guide-text">선생님만 알고 있는 학급 전용 비밀번호입니다.</p>
+            </div>
+
+            <button id="next-to-role-select" class="clno-button">인증 및 역할 선택</button>
+        </div>
+        
+        <div id="role-selection-screen" class="screen animated-screen hidden">
+            <h2>역할 선택</h2>
+            <p class="guide-text" style="text-align: center;">어떤 역할로 접속하시겠습니까?</p>
+            
+            <div class="role-options">
+                <button class="role-button" data-role="teacher">
+                    <span class="role-icon">🧑‍🏫</span>
+                    선생님
+                </button>
+                <button class="role-button" data-role="student">
+                    <span class="role-icon">🎒</span>
+                    학생
+                </button>
+            </div>
+        </div>
+        
+        <div id="student-login-screen" class="screen animated-screen hidden">
+            <h2>학생 로그인</h2>
+            
+            <p id="selected-class-display-student" class="guide-text" style="font-size: 1.1rem; color: var(--primary-color-light); margin-bottom: 30px;">
+                </p>
+
+            <div class="input-group">
+                <label for="attendance-number-input">출석번호</label>
+                <input type="number" id="attendance-number-input" class="clno-input" placeholder="본인의 출석번호를 입력하세요 (예: 1, 10)">
+            </div>
+
+            <div class="input-group">
+                <label for="student-pin-input">개인 PIN 번호</label>
+                <input type="password" id="student-pin-input" class="clno-input" placeholder="3자리 개인 PIN 번호를 입력하세요">
+                <p class="guide-text">개인 PIN 번호는 담임 선생님께 문의하세요.</p>
+            </div>
+
+            <button id="student-login-submit-btn" class="clno-button">로그인</button>
+        </div>
+
+        <div id="teacher-main-screen" class="screen animated-screen hidden">
+            <h2>선생님 메인</h2>
+            <p class="guide-text" style="font-size: 1rem; color: var(--text-color-dark); margin-bottom: 30px;">
+                현재 학급: <span id="current-teacher-class"></span>
+            </p>
+            
+            <div class="teacher-options">
+                <button id="upload-notice-btn" class="clno-button teacher-menu-btn">
+                    📢 전체 공지 등록
+                </button>
+                <button id="upload-homework-btn" class="clno-button teacher-menu-btn">
+                    📝 숙제 및 과제 등록
+                </button>
+                <button id="attach-private-task-btn" class="clno-button teacher-menu-btn">
+                    🔗 학생 개인 과제 첨부
+                </button>
+                <button id="manage-password-btn" class="clno-button teacher-menu-btn secondary-btn">
+                    🔑 학급 비밀번호 관리
+                </button>
+            </div>
+        </div>
+        
+        <div id="notice-upload-screen" class="screen animated-screen hidden">
+            <h2>📢 공지 등록</h2>
+            <div class="input-group">
+                <label for="notice-title-input">제목</label>
+                <input type="text" id="notice-title-input" class="clno-input" placeholder="공지 제목을 입력하세요">
+            </div>
+            <div class="input-group">
+                <label for="notice-content-textarea">내용</label>
+                <textarea id="notice-content-textarea" class="clno-input" rows="8" placeholder="공지 내용을 입력하세요."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button id="submit-notice-btn" class="clno-button">공지 등록</button>
+                <button id="cancel-notice-btn" class="clno-button secondary-btn">취소</button>
+            </div>
+        </div>
+
+        <div id="homework-upload-screen" class="screen animated-screen hidden">
+            <h2>📝 숙제 등록</h2>
+            <div class="input-group">
+                <label for="homework-title-input">숙제 제목</label>
+                <input type="text" id="homework-title-input" class="clno-input" placeholder="숙제 또는 과제의 제목을 입력하세요">
+            </div>
+            <div class="input-group">
+                <label for="homework-due-date-input">제출 기한</label>
+                <input type="date" id="homework-due-date-input" class="clno-input">
+            </div>
+            <div class="input-group">
+                <label for="homework-content-textarea">설명</label>
+                <textarea id="homework-content-textarea" class="clno-input" rows="5" placeholder="숙제에 대한 상세 설명을 입력하세요. (선택 사항)"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="submit-homework-btn" class="clno-button">숙제 등록</button>
+                <button id="cancel-homework-btn" class="clno-button secondary-btn">취소</button>
+            </div>
+        </div>
+
+        <div id="private-task-screen" class="screen animated-screen hidden">
+            <h2>🔗 개인 과제 첨부</h2>
+            <div class="input-group">
+                <label for="student-name-input">대상 학생</label>
+                <input type="text" id="student-name-input" class="clno-input" placeholder="과제를 전송할 학생 이름을 입력하세요">
+            </div>
+            <div class="input-group">
+                <label for="private-task-title-input">과제 제목</label>
+                <input type="text" id="private-task-title-input" class="clno-input" placeholder="개인 과제의 제목을 입력하세요">
+            </div>
+            <div class="input-group">
+                <label for="file-upload-input">파일 선택</label>
+                <input type="file" id="file-upload-input" class="clno-input" style="padding: 10px;">
+                <p class="guide-text">개인에게 전송할 파일을 선택하십시오.</p>
+            </div>
+
+            <div class="button-group">
+                <button id="submit-private-task-btn" class="clno-button">과제 전송</button>
+                <button id="cancel-private-task-btn" class="clno-button secondary-btn">취소</button>
+            </div>
+        </div>
+        
+    </div> 
+    
+    <div id="custom-modal" class="modal-overlay hidden">
+        <div class="modal-content animate-pop">
+            <p id="modal-message">모달 메시지</p>
+            <button id="modal-close-btn" class="clno-button modal-button">확인</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>
