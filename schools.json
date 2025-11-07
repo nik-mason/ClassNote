@@ -1,5 +1,6 @@
 {
     "schools": [
-        {"id": 1, "name": "서울개원초등학교", "type": "elementary"}
+        {"id": 1, "name": "서울개원초등학교", "type": "elementary"},
+        {"id": 2, "name": "경인디지털고등학교", "type": "highschool"} 
     ]
 }

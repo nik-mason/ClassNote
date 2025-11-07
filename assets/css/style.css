@@ -4,13 +4,13 @@
 @font-face {
     font-family: 'BMJUA';
     /* 경로 확인: style.css는 assets/css 안에 있으므로, ../fonts/BMJUA.ttf */
-    src: url('../fonts/BMJUA.ttf') format('truetype'); 
+    src: url('../fonts/BMJUA.ttf') format('truetype');  
 }
 
 /* 퍼스널 컬러 정의 */
 :root {
     --primary-color-light: #B197FC; 
-    --primary-color-dark: #A57FFB;  
+    --primary-color-dark: #A57FFB;  
     --text-color-dark: #e0e0e0; /* 다크 모드 기본 텍스트 색상 */
     --error-color: #ff6b6b;
     --success-color: #2ecc71;
@@ -66,14 +66,14 @@ body.dark-mode h2 {
     position: absolute;
     border-radius: 50%;
     transform: scale(0);
-    animation: ripple-effect 0.6s linear; 
-    background-color: rgba(255, 255, 255, 0.5); 
-    pointer-events: none; 
+    animation: ripple-effect 0.6s linear;  
+    background-color: rgba(255, 255, 255, 0.5);  
+    pointer-events: none;  
 }
 @keyframes ripple-effect {
     to {
-        transform: scale(4); 
-        opacity: 0; 
+        transform: scale(4);  
+        opacity: 0;  
     }
 }
 
@@ -86,9 +86,9 @@ body.dark-mode h2 {
     position: absolute; /* 절대 위치로 겹쳐지게 설정 */
     top: 0;
     left: 0;
-    padding: 20px; 
+    padding: 20px;  
     box-sizing: border-box;
-    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out; 
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;  
 }
 
 /* 화면 등장 애니메이션 */
@@ -107,7 +107,7 @@ body.dark-mode h2 {
 .animated-screen.hidden {
     /* 숨겨질 때 왼쪽으로 퇴장 */
     opacity: 0;
-    transform: translateX(-100%); 
+    transform: translateX(-100%);  
 }
 
 #splash-screen {
@@ -122,11 +122,11 @@ body.dark-mode h2 {
     justify-content: center;
     align-items: center;
     z-index: 1000; /* 모든 화면 위에 띄우기 */
-    transition: opacity 0.5s ease-out; 
+    transition: opacity 0.5s ease-out;  
 }
 
 #app-logo {
-    width: 150px; 
+    width: 150px;  
     height: auto;
     animation: logo-animation 2s forwards;
 }
@@ -222,9 +222,9 @@ body.dark-mode h2 {
 /* 초기 숨김 클래스 */
 .hidden {
     /* 스플래시 문제가 해결되도록 z-index와 opacity를 추가 */
-    display: none !important; 
-    opacity: 0 !important; 
-    z-index: -1 !important; 
+    display: none !important;  
+    opacity: 0 !important;  
+    z-index: -1 !important;  
 }
 
 /* --- [학생 메인 화면 스타일] --- */
